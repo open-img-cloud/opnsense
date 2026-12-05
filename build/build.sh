@@ -94,7 +94,7 @@ chroot "$mnt" /tmp/oic-update.sh
 core=$(chroot "$mnt" /usr/local/sbin/opnsense-version -v core)
 echo "[build] core $core, base $(chroot "$mnt" /usr/local/sbin/opnsense-version -v base), kernel $(chroot "$mnt" /usr/local/sbin/opnsense-version -v kernel)"
 case "$core" in
-  "$VERSION"|"$VERSION"_*) ;;
+  "$VERSION"|"$VERSION"_*|"$VERSION"p*) ;;
   *) echo "::error::OPNsense core is $core after the update, expected $VERSION" >&2; exit 1 ;;
 esac
 

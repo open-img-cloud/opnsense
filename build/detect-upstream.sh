@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Prints the current OPNsense release with its hotfix level (e.g. 26.7.9_3):
+# Prints the current OPNsense release with its hotfix level (e.g. 26.7.9_3
+# or 26.7.10p2):
 # the version of the `opnsense` core package in the package repository of
 # the newest series whose image signing key is pinned in keys/. Runs in the
 # upstream-watch reusable workflow; a new version opens a release PR.
@@ -28,7 +29,8 @@ fi
 
 for abi in 15 14 16; do
   listing=$(curl -fsSL -A "$UA" "https://pkg.opnsense.org/FreeBSD:$abi:amd64/$pinned/latest/All/" 2>/dev/null) || continue
-  v=$(printf '%s\n' "$listing" | grep -oE "opnsense-${pinned//./\\.}(\.[0-9]+)?(_[0-9]+)?\.pkg" \
+  # Hotfix level: `_N` (26.7.9_3) or, since 26.7.10, `pN` (26.7.10p2).
+  v=$(printf '%s\n' "$listing" | grep -oE "opnsense-${pinned//./\\.}(\.[0-9]+)?([_p][0-9]+)?\.pkg" \
       | sed -E 's/^opnsense-//; s/\.pkg$//' | sort -uV | tail -1)
   if [[ -n "$v" ]]; then
     printf '%s\n' "$v"
