@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
       - name: Fetch the image
         id: img
         env:
@@ -40,7 +40,7 @@ jobs:
           echo "path=$f" >> "$GITHUB_OUTPUT"
           echo "file=$(basename "$f")" >> "$GITHUB_OUTPUT"
       - name: Shared actions
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
         with:
           repository: open-img-cloud/.github
           ref: ${{ inputs.shared_ref }}
