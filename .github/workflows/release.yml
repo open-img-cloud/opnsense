@@ -24,6 +24,9 @@ permissions:
 jobs:
   resolve-version:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write   # refresh the bump PR when upstream has moved on
     outputs:
       version: ${{ steps.v.outputs.version }}
     steps:
@@ -44,6 +47,19 @@ jobs:
             exit 1
           fi
           echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      # A hotfix released after the bump PR was opened would fail the build at
+      # its very end. Stop here and refresh the PR right away instead.
+      - name: Check that upstream still serves this version
+        id: upstream
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: bash build/check-version.sh "$VERSION"
+      - name: Refresh the bump PR
+        if: failure() && steps.upstream.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run watch.yml --repo "$GITHUB_REPOSITORY" --ref main
 
   build:
     needs: resolve-version
