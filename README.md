@@ -24,11 +24,11 @@
 > of Deciso B.V.; this project is not affiliated with it. Official images and commercial
 > offers: [opnsense.org](https://opnsense.org/).
 
-OPNsense firewall image (qcow2) ready to boot unattended on **OpenStack** and **Proxmox VE**:
-built from the official, signed OPNsense nano image, updated to the current release with its
-hotfix level, with a small first-boot layer that applies the instance metadata (there is no
-cloud-init on OPNsense). Signed with Sigstore cosign and boot-tested on a real OpenStack before
-it is published, like every [openimages.cloud](https://openimages.cloud) image.
+OPNsense firewall image (qcow2) ready to boot unattended on **OpenStack** and **Proxmox VE**: built
+from the official, signed OPNsense nano image, updated to the current release with its hotfix level,
+with a small first-boot layer that applies the instance metadata (there is no cloud-init on
+OPNsense). Signed with Sigstore cosign and boot-tested on a real OpenStack before it becomes the
+`latest/` version, like every [openimages.cloud](https://openimages.cloud) image.
 
 ## At a glance
 
